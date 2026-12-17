@@ -25,4 +25,5 @@ Open `index.html` in a browser to see every tool and launch one. To add a tool, 
 
 These run on your computer rather than in the browser, so they are not on the `index.html` list.
 
+- [md-server](md-server/README.md): shows Markdown files from your computer in a browser as rich text or plain text, at http://127.0.0.1:8098. Files are added from the command line while it runs: `node md-server/serve.mjs open FILE.md`. Node.js 18+, no dependencies; uses the Markdown Viewer's libraries.
 - [git-folder-server](git-folder-server/README.md): serves a folder from a GitHub repo (HTML, CSS, JS and images; private repos too) at http://127.0.0.1:8080, pulling the latest commit whenever you load or refresh a page. Node.js 18+ and git, no dependencies: `node git-folder-server/serve.mjs https://github.com/OWNER/REPO/tree/main/folder`.
