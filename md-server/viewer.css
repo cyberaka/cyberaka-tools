@@ -1,0 +1,125 @@
+/* Layout and controls for the md-server pages. Colours and rendered-Markdown styles come from
+   the Markdown Viewer's #doc-style block, served as /assets/doc-style.css. */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+button, a.button, summary {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+button:hover, summary:hover { border-color: var(--accent); }
+
+/* Header: one row that never wraps; the title shortens instead. */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+header h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+header .home { color: var(--accent); text-decoration: none; font-size: 18px; padding: 2px 6px; }
+
+.seg { display: flex; flex: none; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 6px 6px 0; }
+.seg button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; position: relative; }
+
+.menu { position: relative; flex: none; }
+.menu summary { list-style: none; user-select: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu-items {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: min(320px, calc(100vw - 24px));
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.menu-items > button, .menu-items > a { text-align: left; }
+.menu-items > a { color: var(--accent); font-size: 14px; padding: 6px 2px; }
+.check { font-size: 14px; padding: 6px 2px; display: flex; gap: 8px; align-items: center; }
+.menu-title { margin-top: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+#toc { display: flex; flex-direction: column; }
+#toc a { color: var(--fg); text-decoration: none; font-size: 14px; padding: 4px 2px; border-radius: 4px; }
+#toc a:hover { background: var(--panel); }
+#toc a[data-level="2"] { padding-left: 14px; }
+#toc a[data-level="3"] { padding-left: 26px; color: var(--muted); }
+
+#status { display: none; padding: 6px 14px; font-size: 14px; color: var(--warn); background: var(--panel); border-bottom: 1px solid var(--border); }
+#status.show { display: block; }
+
+/* The document uses the full width of the window, with comfortable side padding. */
+main { padding: 16px max(14px, env(safe-area-inset-right)) 48px max(14px, env(safe-area-inset-left)); }
+@media (min-width: 700px) { main { padding-left: 32px; padding-right: 32px; } }
+.markdown h1 { font-size: 1.7em; }
+.markdown h2 { font-size: 1.35em; }
+.markdown [id] { scroll-margin-top: 60px; }
+
+#plain {
+  margin: 0;
+  font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+#plain.nowrap { white-space: pre; overflow-x: auto; overflow-wrap: normal; }
+
+/* Index */
+.index input[type="search"] {
+  width: 100%;
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+#docs { list-style: none; margin: 12px 0 0; padding: 0; }
+#docs li { border-bottom: 1px solid var(--border); }
+#docs a { display: block; padding: 12px 4px; color: var(--fg); text-decoration: none; }
+#docs a:hover { background: var(--panel); }
+#docs b { display: block; color: var(--accent); overflow-wrap: anywhere; }
+#docs .where, #docs .when { display: block; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.empty { color: var(--muted); }
+
+@media print {
+  header, #status { display: none !important; }
+  main { padding: 0; }
+}
