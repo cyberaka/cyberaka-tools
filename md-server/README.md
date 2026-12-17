@@ -41,7 +41,8 @@ On a document page:
 
 - **Rich** shows the formatted document: tables, task lists, highlighted code, Mermaid diagrams and LaTeX math.
 - **Plain** shows the Markdown exactly as written. Wrapping can be turned off in the **⋯** menu.
-- The **⋯** menu also has Copy (with formatting in Rich, the Markdown in Plain), the theme, and a contents list of the headings.
+- **Copy** puts what you are looking at on the clipboard in one click: the formatted document in Rich (ready to paste into an email or a document), the Markdown text in Plain.
+- The **⋯** menu has the theme and a contents list of the headings.
 - The page reloads by itself a few seconds after the file changes, and keeps your place.
 - Pictures stored next to the Markdown file (or in a folder below it) are shown.
 

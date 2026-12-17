@@ -47,6 +47,7 @@ header h1 {
 }
 header .home { color: var(--accent); text-decoration: none; font-size: 18px; padding: 2px 6px; }
 
+#copy { flex: none; min-width: 4.4em; }
 .seg { display: flex; flex: none; }
 .seg button { border-radius: 0; margin-left: -1px; }
 .seg button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }

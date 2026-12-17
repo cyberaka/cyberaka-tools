@@ -193,7 +193,7 @@ function showView(next, { remember = true } = {}) {
   $('plain').hidden = view !== 'plain';
   $('view-rich').setAttribute('aria-selected', String(view === 'rich'));
   $('view-plain').setAttribute('aria-selected', String(view === 'plain'));
-  $('copy').textContent = view === 'rich' ? 'Copy with formatting' : 'Copy the Markdown';
+  $('copy').title = view === 'rich' ? 'Copy the document with its formatting, for email or documents' : 'Copy the Markdown text';
   if (remember) {
     store.set('view', view);
     const url = new URL(location.href);
@@ -233,20 +233,38 @@ async function checkForChange() {
   }
 }
 
+// Copies what is on screen: the formatted document in Rich, the Markdown text in Plain.
+function copyBySelection(el) {
+  // For browsers that refuse the clipboard API: select the content and use the older copy command.
+  const sel = getSelection();
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  sel.removeAllRanges();
+  sel.addRange(range);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { /* not allowed */ }
+  sel.removeAllRanges();
+  return ok;
+}
+
 async function copy() {
-  const done = (label) => { $('copy').textContent = label; setTimeout(() => showView(view, { remember: false }), 1200); };
+  const button = $('copy');
+  const done = (label) => { button.textContent = label; setTimeout(() => { button.textContent = 'Copy'; }, 1500); };
+  const el = view === 'rich' ? $('rich') : $('plain');
   try {
     if (view === 'rich' && window.ClipboardItem) {
       await navigator.clipboard.write([new ClipboardItem({
-        'text/html': new Blob([$('rich').innerHTML], { type: 'text/html' }),
-        'text/plain': new Blob([$('rich').innerText], { type: 'text/plain' }),
+        'text/html': new Blob([el.innerHTML], { type: 'text/html' }),
+        'text/plain': new Blob([el.innerText], { type: 'text/plain' }),
       })]);
+    } else if (view === 'rich') {
+      if (!copyBySelection(el)) throw new Error('blocked');
     } else {
       await navigator.clipboard.writeText(text);
     }
     done('Copied');
   } catch {
-    done('Copy was blocked');
+    done(copyBySelection(el) ? 'Copied' : 'Copy was blocked');
   }
 }
 

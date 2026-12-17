@@ -184,10 +184,10 @@ function docPage(doc) {
     <button id="view-rich" role="tab">Rich</button>
     <button id="view-plain" role="tab">Plain</button>
   </div>
+  <button id="copy">Copy</button>
   <details class="menu" id="more">
     <summary aria-label="More">⋯</summary>
     <div class="menu-items">
-      <button id="copy">Copy</button>
       <label class="check"><input type="checkbox" id="wrap" checked> Wrap plain text</label>
       <a href="/d/${escapeHtml(doc.slug)}/raw" target="_blank" rel="noopener">Open the file itself</a>
       <button id="theme"></button>
